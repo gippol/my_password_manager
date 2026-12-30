@@ -1,0 +1,60 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PasswordManager.Views.LoginWindow"
+        Title="パスワードマネージャー"
+        Width="380"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="24" Spacing="12" VerticalAlignment="Center">
+        <Border Background="#FFF8E1"
+                BorderBrush="#FFE082"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="10,6"
+                IsVisible="{Binding HasStatusMessage}">
+            <TextBlock Text="{Binding StatusMessage}"
+                       Foreground="#6D4C00"
+                       FontSize="12"
+                       TextWrapping="Wrap"/>
+        </Border>
+
+        <TextBlock Text="{Binding HeaderText}"
+                   FontSize="13"/>
+
+        <TextBox x:Name="PassphraseBox"
+                 Text="{Binding Passphrase, Mode=TwoWay}"
+                 PasswordChar="●"
+                 Height="34"
+                 FontSize="13"
+                 Watermark="パスフレーズ"/>
+
+        <TextBox Text="{Binding ConfirmPassphrase, Mode=TwoWay}"
+                 PasswordChar="●"
+                 Height="34"
+                 FontSize="13"
+                 Watermark="パスフレーズ（確認）"
+                 IsVisible="{Binding IsFirstRun}"/>
+
+        <TextBlock Text="{Binding ValidationMessage}"
+                   Foreground="#C62828"
+                   FontSize="12"
+                   IsVisible="{Binding HasValidationMessage}"/>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,4,0,0"
+                    Spacing="8">
+            <Button Content="キャンセル"
+                    Width="88" Height="30"
+                    HorizontalContentAlignment="Center"
+                    IsCancel="True"
+                    Command="{Binding CancelCommand}"/>
+            <Button Content="OK"
+                    Width="88" Height="30"
+                    HorizontalContentAlignment="Center"
+                    IsDefault="True"
+                    Command="{Binding OkCommand}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

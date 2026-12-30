@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PasswordManager.Views.ConfirmDialog"
+        Width="420"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20" Spacing="16">
+        <TextBlock x:Name="MessageText"
+                   TextWrapping="Wrap"
+                   FontSize="13"/>
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="8">
+            <Button x:Name="CancelButton"
+                    Content="キャンセル"
+                    MinWidth="88" Height="30"
+                    Padding="12,0"
+                    HorizontalContentAlignment="Center"
+                    IsCancel="True"
+                    Click="OnCancelClick"/>
+            <Button x:Name="ConfirmButton"
+                    Content="はい"
+                    MinWidth="88" Height="30"
+                    Padding="12,0"
+                    HorizontalContentAlignment="Center"
+                    Click="OnConfirmClick"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

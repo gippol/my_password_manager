@@ -1,0 +1,123 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="using:PasswordManager.Converters"
+        x:Class="PasswordManager.Views.MainWindow"
+        x:Name="Root"
+        Title="パスワードマネージャー"
+        Width="1040" Height="560"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <converters:PasswordMaskConverter x:Key="PasswordMaskConverter"/>
+    </Window.Resources>
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header: ファイル名 + ボタン群 -->
+        <Border Grid.Row="0" Background="#F0F0F0" BorderBrush="#CCCCCC" BorderThickness="0,0,0,1">
+            <DockPanel Margin="10,6">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                    <Button Content="保存"
+                            Width="72" Height="30"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding SaveCommand}"/>
+                    <Button Content="CSVインポート"
+                            Width="112" Height="30"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding ImportCsvCommand}"/>
+                    <Button Content="CSVエクスポート"
+                            Width="122" Height="30"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding ExportCsvCommand}"/>
+                </StackPanel>
+                <TextBlock VerticalAlignment="Center"
+                           FontSize="12"
+                           Foreground="#555555"
+                           ToolTip.Tip="{Binding DataDirectory}">
+                    <Run Text="ファイル: "/>
+                    <Run Text="{Binding CurrentFileName}" FontWeight="SemiBold" Foreground="#222222"/>
+                </TextBlock>
+            </DockPanel>
+        </Border>
+
+        <!-- DataGrid -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Entries}"
+                  SelectedItem="{Binding SelectedEntry, Mode=TwoWay}"
+                  IsEnabled="{Binding CanEdit}"
+                  AutoGenerateColumns="False"
+                  CanUserReorderColumns="False"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="True"
+                  GridLinesVisibility="Horizontal"
+                  HeadersVisibility="Column"
+                  SelectionMode="Single"
+                  IsReadOnly="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Site" Binding="{Binding Site}" Width="*"/>
+                <DataGridTextColumn Header="ユーザー名" Binding="{Binding Username}" Width="180"/>
+                <DataGridTemplateColumn Header="パスワード" Width="180">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock VerticalAlignment="Center" Margin="12,0">
+                                <TextBlock.Text>
+                                    <MultiBinding Converter="{StaticResource PasswordMaskConverter}">
+                                        <Binding Path="Password"/>
+                                        <Binding Path="DataContext.IsPasswordVisible" ElementName="Root"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <TextBox Text="{Binding Password}"
+                                     PasswordChar="{Binding DataContext.PasswordChar, ElementName=Root}"
+                                     BorderThickness="0"
+                                     VerticalContentAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="備考" Binding="{Binding Notes}" Width="200"/>
+                <DataGridTextColumn Header="更新日" Binding="{Binding UpdatedAt}" Width="155" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Footer: 追加 / 削除 / 保存先フォルダを開くボタン -->
+        <Border Grid.Row="2" Background="#F0F0F0" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0">
+            <DockPanel Margin="10,6">
+                <Button DockPanel.Dock="Right"
+                        Content="保存先フォルダを開く"
+                        Height="30"
+                        Padding="12,0"
+                        HorizontalContentAlignment="Center"
+                        ToolTip.Tip="{Binding DataDirectory}"
+                        Command="{Binding OpenFolderCommand}"/>
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button Content="追加"
+                            Width="72" Height="30"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding AddCommand}"/>
+                    <Button Content="削除"
+                            Width="72" Height="30"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding DeleteCommand}"/>
+                    <CheckBox Content="パスワードを表示"
+                              Margin="12,0,0,0"
+                              VerticalAlignment="Center"
+                              IsChecked="{Binding IsPasswordVisible, Mode=TwoWay}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Loading overlay（ヘッダー・フッター含めウィンドウ全体を覆って操作をブロック） -->
+        <Border Grid.Row="0"
+                Grid.RowSpan="3"
+                IsVisible="{Binding IsLoading}"
+                IsHitTestVisible="True"
+                Background="#BBFFFFFF">
+            <TextBlock Text="処理中..."
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="16"
+                       Foreground="#555555"/>
+        </Border>
+    </Grid>
+</Window>
