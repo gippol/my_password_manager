@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -265,6 +266,44 @@ public partial class MainWindow : Window
     private async Task OpenFolderAsync(string path)
     {
         _lastActivityUtc = DateTime.UtcNow;
-        await Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(path));
+
+        var fullPath = Path.GetFullPath(path);
+
+        if (OperatingSystem.IsMacOS())
+        {
+            // Avalonia 11.2.x の Launcher.LaunchDirectoryInfoAsync は macOS で
+            // スペースを含むパス（例: ~/Library/Application Support/...）を分割してしまうため、
+            // ArgumentList を使って open コマンドへ直接渡す
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = "/usr/bin/open",
+                UseShellExecute = false,
+                RedirectStandardError = true,
+                CreateNoWindow = true
+            };
+            startInfo.ArgumentList.Add(fullPath);
+
+            using var process = Process.Start(startInfo)
+                ?? throw new InvalidOperationException("Finder を起動できませんでした。");
+
+            var stderr = await process.StandardError.ReadToEndAsync();
+            await process.WaitForExitAsync();
+
+            if (process.ExitCode != 0)
+            {
+                var detail = string.IsNullOrWhiteSpace(stderr)
+                    ? $"終了コード: {process.ExitCode}"
+                    : stderr.Trim();
+                throw new InvalidOperationException(detail);
+            }
+
+            return;
+        }
+
+        var launched = await Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(fullPath));
+        if (!launched)
+        {
+            throw new InvalidOperationException("OS のファイルマネージャーを起動できませんでした。");
+        }
     }
 }
