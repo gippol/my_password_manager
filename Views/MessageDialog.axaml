@@ -10,9 +10,8 @@
                    TextWrapping="Wrap"
                    FontSize="13"/>
         <Button Content="OK"
-                Width="88" Height="30"
+                MinWidth="88"
                 HorizontalAlignment="Right"
-                HorizontalContentAlignment="Center"
                 IsDefault="True"
                 Click="OnOkClick"/>
     </StackPanel>

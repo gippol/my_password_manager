@@ -15,16 +15,13 @@
             <DockPanel Margin="10,6">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
                     <Button Content="保存"
-                            Width="72" Height="30"
-                            HorizontalContentAlignment="Center"
+                            MinWidth="72"
                             Command="{Binding SaveCommand}"/>
                     <Button Content="CSVインポート"
-                            Width="112" Height="30"
-                            HorizontalContentAlignment="Center"
+                            MinWidth="112"
                             Command="{Binding ImportCsvCommand}"/>
                     <Button Content="CSVエクスポート"
-                            Width="122" Height="30"
-                            HorizontalContentAlignment="Center"
+                            MinWidth="122"
                             Command="{Binding ExportCsvCommand}"/>
                 </StackPanel>
                 <TextBlock VerticalAlignment="Center"
@@ -76,7 +73,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTextColumn Header="備考" Binding="{Binding Notes}" Width="200"/>
-                <DataGridTextColumn Header="更新日" Binding="{Binding UpdatedAt}" Width="155" IsReadOnly="True"/>
+                <DataGridTextColumn Header="更新日" Binding="{Binding UpdatedAt}" Width="185" IsReadOnly="True"/>
             </DataGrid.Columns>
         </DataGrid>
 
@@ -85,19 +82,14 @@
             <DockPanel Margin="10,6">
                 <Button DockPanel.Dock="Right"
                         Content="保存先フォルダを開く"
-                        Height="30"
-                        Padding="12,0"
-                        HorizontalContentAlignment="Center"
                         ToolTip.Tip="{Binding DataDirectory}"
                         Command="{Binding OpenFolderCommand}"/>
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                     <Button Content="追加"
-                            Width="72" Height="30"
-                            HorizontalContentAlignment="Center"
+                            MinWidth="72"
                             Command="{Binding AddCommand}"/>
                     <Button Content="削除"
-                            Width="72" Height="30"
-                            HorizontalContentAlignment="Center"
+                            MinWidth="72"
                             Command="{Binding DeleteCommand}"/>
                     <CheckBox Content="パスワードを表示"
                               Margin="12,0,0,0"

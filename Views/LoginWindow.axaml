@@ -25,14 +25,16 @@
         <TextBox x:Name="PassphraseBox"
                  Text="{Binding Passphrase, Mode=TwoWay}"
                  PasswordChar="●"
-                 Height="34"
+                 MinHeight="34"
                  FontSize="13"
+                 VerticalContentAlignment="Center"
                  Watermark="パスフレーズ"/>
 
         <TextBox Text="{Binding ConfirmPassphrase, Mode=TwoWay}"
                  PasswordChar="●"
-                 Height="34"
+                 MinHeight="34"
                  FontSize="13"
+                 VerticalContentAlignment="Center"
                  Watermark="パスフレーズ（確認）"
                  IsVisible="{Binding IsFirstRun}"/>
 
@@ -46,13 +48,11 @@
                     Margin="0,4,0,0"
                     Spacing="8">
             <Button Content="キャンセル"
-                    Width="88" Height="30"
-                    HorizontalContentAlignment="Center"
+                    MinWidth="88"
                     IsCancel="True"
                     Command="{Binding CancelCommand}"/>
             <Button Content="OK"
-                    Width="88" Height="30"
-                    HorizontalContentAlignment="Center"
+                    MinWidth="88"
                     IsDefault="True"
                     Command="{Binding OkCommand}"/>
         </StackPanel>
